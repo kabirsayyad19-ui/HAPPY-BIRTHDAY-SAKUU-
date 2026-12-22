@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 18th Birthday Sakina!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: #0b0b12;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    section {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Music Button */
+    #musicToggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Start Overlay for iOS Audio */
+    #startOverlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #1b122b 0%, #09070f 100%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #startOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #startBtn {
+      margin-top: 24px;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff5f8a, #ff9966);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 8px 25px rgba(255, 95, 138, 0.45);
+      cursor: pointer;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* SECTION 1: BURNING 17 -> 18 */
+    #burnSection {
+      background: radial-gradient(circle at bottom, #240e0e 0%, #08060a 70%);
+      text-align: center;
+    }
+
+    .age-stage {
+      position: relative;
+      width: 240px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .age-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      font-weight: 700;
+      position: absolute;
+      user-select: none;
+    }
+
+    #age17 {
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255, 140, 0, 0.6);
+      transition: clip-path 2.2s ease-in, opacity 0.5s ease 1.8s, filter 1s ease;
+      clip-path: inset(0 0 0 0);
+    }
+
+    #age17.burning {
+      clip-path: inset(0 0 100% 0);
+      filter: brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4);
+      opacity: 0;
+    }
+
+    #age18 {
+      background: linear-gradient(135deg, #ffe082, #ff6f91, #ff9671);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 1.2s ease 1.6s, transform 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) 1.6s;
+      filter: drop-shadow(0 0 25px rgba(255, 111, 145, 0.5));
+    }
+
+    #age18.revealed {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .fire-bar {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3a1 0%, #ff7b00 45%, #ff1e00 80%, transparent 100%);
+      filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fire-bar.active {
+      animation: burnRise 2.2s ease-in forwards;
+    }
+
+    @keyframes burnRise {
+      0% { bottom: 10px; opacity: 0; transform: translateX(-50%) scaleX(0.8); }
+      15% { opacity: 1; transform: translateX(-50%) scaleX(1.2); }
+      85% { opacity: 0.9; transform: translateX(-50%) scaleX(1.1); }
+      100% { bottom: 170px; opacity: 0; transform: translateX(-50%) scaleX(0.5); }
+    }
+
+    .bday-title {
+      margin-top: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 1s ease 2.2s;
+    }
+
+    .bday-title.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 24px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -80px;
+      width: 34px;
+      height: 44px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      opacity: 0.85;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      width: 1px;
+      height: 18px;
+      background: rgba(255,255,255,0.5);
+    }
+
+    @keyframes floatUp {
+      to { transform: translateY(-120vh) rotate(12deg); opacity: 0.2; }
+    }
+
+    /* SECTION 2: LOOPING SCROLLING PHOTO STRIP (B&W -> COLOR) */
+    #stripSection {
+      background: linear-gradient(180deg, #0b0b12 0%, #171226 100%);
+      padding: 60px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      padding: 0 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: #ff99b8;
+    }
+
+    .section-heading p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 6px;
+    }
+
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding: 16px 0;
+      transform: rotate(-2deg);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: scrollStrip 30s linear infinite;
+    }
+
+    .marquee-track.reverse {
+      animation-direction: reverse;
+      margin-top: 16px;
+    }
+
+    @keyframes scrollStrip {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .strip-card {
+      width: 145px;
+      height: 195px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.18);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      background: #222;
+    }
+
+    .strip-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+
+    .strip-card.colorized img {
+      filter: grayscale(0%) contrast(1.05);
+      transform: scale(1.06);
+    }
+
+    /* SECTION 3: POLAROIDS & BUTTERFLIES */
+    #butterflySection {
+      background: linear-gradient(180deg, #fff5f8 0%, #fce4ec 100%);
+      color: #33222a;
+      padding: 60px 18px;
+    }
+
+    #butterflySection h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: #b52b5e;
+      text-align: center;
+    }
+
+    #butterflySection .sub {
+      font-size: 13px;
+      color: #6d4756;
+      margin: 6px 0 24px;
+      text-align: center;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 8px 8px 26px;
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(100, 40, 60, 0.16);
+      text-align: center;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+    .polaroid:nth-child(even) { transform: rotate(3deg); }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .polaroid span {
+      font-family: 'Caveat', cursive;
+      font-size: 17px;
+      color: #44333a;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .butterfly-btn {
+      position: absolute;
+      font-size: 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 5;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+      animation: flutter 3.5s ease-in-out infinite;
+    }
+
+    @keyframes flutter {
+      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-14px) rotate(8deg) scale(1.1); }
+    }
+
+    /* Message Popup Modal */
+    #noteModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 20, 0.65);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    #noteModal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .note-box {
+      background: #fff9fb;
+      color: #2d1b22;
+      padding: 26px 22px;
+      border-radius: 18px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      border: 2px solid #f7bfd2;
+    }
+
+    .note-box p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 12px 0 18px;
+    }
+
+    .note-box button {
+      padding: 10px 26px;
+      border: none;
+      border-radius: 30px;
+      background: #d84374;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* SECTION 4: 3D CIRCULAR PHOTO GALLERY */
+    #gallery3DSection {
+      background: radial-gradient(circle at center, #1c1638 0%, #07060d 75%);
+      perspective: 900px;
+    }
+
+    .carousel-scene {
+      width: 100%;
+      height: 300px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .carousel-ring {
+      width: 130px;
+      height: 175px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.1s linear;
+    }
+
+    .ring-item {
+      position: absolute;
+      width: 130px;
+      height: 175px;
+      left: 0;
+      top: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.35);
+      box-shadow: 0 0 18px rgba(255, 130, 180, 0.35);
+      backface-visibility: visible;
+    }
+
+    .ring-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* SECTION 5: DIGITAL SCRAPBOOK (PAGE FLIP) */
+    #scrapbookSection {
+      background: linear-gradient(180deg, #07060d 0%, #241926 100%);
+      padding: 60px 18px 80px;
+    }
+
+    .book-wrapper {
+      width: 100%;
+      max-width: 340px;
+      height: 440px;
+      position: relative;
+      background: #fffaf0;
+      color: #2e2420;
+      border-radius: 6px 16px 16px 6px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      border-left: 14px solid #3c2a30;
+      overflow: hidden;
+    }
+
+    .book-page {
+      position: absolute;
+      inset: 0;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background: #fffaf0;
+      opacity: 0;
+      transform: translateX(40px);
+      pointer-events: none;
+      transition: all 0.45s ease;
+    }
+
+    .book-page.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .book-page img, .book-page video {
+      width: 100%;
+      height: 255px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 4px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      background: #eee;
+    }
+
+    .book-page h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 25px;
+      color: #8c2f4b;
+    }
+
+    .book-page p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #4a3b37;
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 18px;
+    }
+
+    .book-btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #pageCounter {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" src="songsakina.mp3" loop preload="auto" playsinline></audio>
+  <button id="musicToggle" aria-label="Toggle Music">🔊</button>
+
+  <!-- iOS Tap to Start Screen -->
+  <div id="startOverlay">
+    <h1 style="font-family: 'Playfair Display', serif; font-size: 28px;">For My Bestoo, Sakina</h1>
+    <p style="font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 8px;">Turn up the volume & tap below ✨</p>
+    <button id="startBtn">Open Your Surprise</button>
+  </div>
+
+  <!-- 1. BURNING EFFECT INTRO -->
+  <section id="burnSection">
+    <div class="age-stage">
+      <div class="age-num" id="age17">17</div>
+      <div class="age-num" id="age18">18</div>
+      <div class="fire-bar" id="fireBar"></div>
+    </div>
+    <h1 class="bday-title" id="bdayTitle">Happy Birthday Sakina!</h1>
+    <div class="scroll-hint">Scroll down ↓</div>
+  </section>
+
+  <!-- 2. SCROLLING PHOTO STRIP (B&W -> COLOR) -->
+  <section id="stripSection">
+    <div class="section-heading">
+      <h2>Happy Birthday Bestoo</h2>
+      <p>Tap any photo to bring the colors back</p>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="track1"></div>
+      <div class="marquee-track reverse" id="track2"></div>
+    </div>
+  </section>
+
+  <!-- 3. POLAROIDS & BUTTERFLIES -->
+  <section id="butterflySection">
+    <h2>Little Things About Us</h2>
+    <p class="sub">Tap the butterflies to read notes</p>
+
+    <button class="butterfly-btn" style="top: 14%; left: 6%;" data-note="Itne saal ho gaye, kitni ladaiyan bhi hui, par end mein baat sirf tujhse hi karni hoti hai.">🦋</button>
+    <button class="butterfly-btn" style="top: 22%; right: 6%; animation-delay: 0.7s;" data-note="Meri saari bakwas aur secrets sirf tere paas safe hain, aur shayad tera bhi haal wahi hai.">🦋</button>
+    <button class="butterfly-btn" style="bottom: 14%; left: 8%; animation-delay: 1.3s;" data-note="Welcome to 18! Ab thoda bada hone ki acting kar lena, par mere liye wahi rehna.">🦋</button>
+    <button class="butterfly-btn" style="bottom: 10%; right: 7%; animation-delay: 1.9s;" data-note="Chahe kitne bhi jhagde kar lein, jab bhi zaroorat hoti hai hum dono ek dusre ke liye hamesha hote hain.">🦋</button>
+
+    <div class="polaroid-grid">
+      <div class="polaroid">
+        <img src="IMG-20261222-WA0161.jpg" alt="Memory">
+        <span>Bestoo since forever</span>
+      </div>
+      <div class="polaroid">
+        <img src="IMG-20261222-WA0162.jpg" alt="Memory">
+        <span>Secret keepers</span>
+      </div>
+      <div class="polaroid">
+        <img src="IMG-20261222-WA0163.jpg" alt="Memory">
+        <span>All our chaos</span>
+      </div>
+      <div class="polaroid">
+        <img src="IMG-20261222-WA0164.jpg" alt="Memory">
+        <span>Finally 18!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 3D CIRCULAR PHOTO GALLERY -->
+  <section id="gallery3DSection">
+    <div class="section-heading">
+      <h2>3D Memories</h2>
+      <p>Swipe left or right to spin</p>
+    </div>
+    <div class="carousel-scene" id="carouselScene">
+      <div class="carousel-ring" id="carouselRing"></div>
+    </div>
+  </section>
+
+  <!-- 5. DIGITAL SCRAPBOOK -->
+  <section id="scrapbookSection">
+    <div class="section-heading">
+      <h2>Our Little Scrapbook</h2>
+      <p>Flip through the pages</p>
+    </div>
+
+    <div class="book-wrapper" id="bookWrapper">
+      <div class="book-page active">
+        <h3>Chapter 1: Still Here</h3>
+        <img src="IMG_5460.JPG" alt="Scrapbook 1">
+        <p>From random talks to endless fights and making up again—glad it’s always been you.</p>
+      </div>
+      <div class="book-page">
+        <h3>Chapter 2: No Filters</h3>
+        <img src="VideoCapture_20240604-095946.jpg" alt="Scrapbook 2">
+        <p>We’ve seen each other’s worst moods and best days, and nothing has changed how much I appreciate you.</p>
+      </div>
+      <div class="book-page">
+        <h3>Chapter 3: Favorite Clip 1</h3>
+        <video src="VID-20251130-WA0069.mp4" controls playsinline muted loop></video>
+        <p>One of those memories I’ll always keep smiling at.</p>
+      </div>
+      <div class="book-page">
+        <h3>Chapter 4: Caught on Cam</h3>
+        <video src="Snapchat-1584942286.mp4" controls playsinline muted loop></video>
+        <p>Pure chaos, zero regrets.</p>
+      </div>
+      <div class="book-page">
+        <h3>Chapter 5: Good Times</h3>
+        <video src="VID-20261222-WA0166.mp4" controls playsinline muted loop></video>
+        <p>Just us being our usual crazy selves.</p>
+      </div>
+      <div class="book-page">
+        <h3>Chapter 6: Happy 18th!</h3>
+        <img src="Screenshot_20260830_205820_Snapchat.jpg" alt="Scrapbook Final">
+        <p>Stay happy, stay crazy, and never forget you’ve got my back—always. Happy Birthday Sakina!</p>
+      </div>
+    </div>
+
+    <div class="book-controls">
+      <button class="book-btn" id="prevPage">← Prev</button>
+      <span id="pageCounter">1 / 6</span>
+      <button class="book-btn" id="nextPage">Next →</button>
+    </div>
+  </section>
+
+  <!-- Butterfly Note Popup -->
+  <div id="noteModal">
+    <div class="note-box">
+      <div style="font-size: 28px;">🦋</div>
+      <p id="noteText"></p>
+      <button id="closeNote">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const startOverlay = document.getElementById('startOverlay');
+    const startBtn = document.getElementById('startBtn');
+
+    // Start experience + audio (iOS safe)
+    startBtn.addEventListener('click', () => {
+      bgMusic.play().catch(() => {});
+      startOverlay.classList.add('hidden');
+      startBurnSequence();
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+        musicToggle.textContent = '🔊';
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = '🔇';
+      }
+    });
+
+    // 1. Burn Effect + Balloons
+    function startBurnSequence() {
+      const age17 = document.getElementById('age17');
+      const age18 = document.getElementById('age18');
+      const fireBar = document.getElementById('fireBar');
+      const bdayTitle = document.getElementById('bdayTitle');
+
+      setTimeout(() => {
+        fireBar.classList.add('active');
+        age17.classList.add('burning');
+        age18.classList.add('revealed');
+        bdayTitle.classList.add('show');
+        launchBalloons();
+      }, 500);
+    }
+
+    function launchBalloons() {
+      const section = document.getElementById('burnSection');
+      const colors = ['#ff6f91', '#ffd166', '#845ec2', '#ff9671', '#f9f871'];
+      for (let i = 0; i < 16; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = Math.random() * 90 + 5 + '%';
+        b.style.background = colors[i % colors.length];
+        b.style.animationDuration = (4.5 + Math.random() * 3.5) + 's';
+        b.style.animationDelay = (1.5 + Math.random() * 2) + 's';
+        section.appendChild(b);
+      }
+    }
+
+    // 2. Looping Photo Strip (Exact filenames from repo)
+    const track1 = document.getElementById('track1');
+    const track2 = document.getElementById('track2');
+
+    function fillTrack(track, files) {
+      const doubled = [...files, ...files];
+      doubled.forEach(file => {
+        const card = document.createElement('div');
+        card.className = 'strip-card';
+        const img = document.createElement('img');
+        img.src = file;
+        img.alt = 'Memory';
+        card.appendChild(img);
+        card.addEventListener('click', () => {
+          card.classList.toggle('colorized');
+        });
+        track.appendChild(card);
+      });
+    }
+
+    fillTrack(track1, [
+      'IMG-20261222-WA0142.jpg',
+      'IMG-20261222-WA0146.jpg',
+      'IMG-20261222-WA0147.jpg',
+      'IMG-20261222-WA0151.jpg',
+      'IMG-20261222-WA0153.jpg'
+    ]);
+
+    fillTrack(track2, [
+      'IMG-20261222-WA0155.jpg',
+      'IMG-20261222-WA0157.jpg',
+      'IMG-20261222-WA0159.jpg',
+      'IMG-20261222-WA0160.jpg',
+      'Snapchat-1407460632.jpg'
+    ]);
+
+    // 3. Butterflies Modal
+    const noteModal = document.getElementById('noteModal');
+    const noteText = document.getElementById('noteText');
+    document.querySelectorAll('.butterfly-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        noteText.textContent = btn.getAttribute('data-note');
+        noteModal.classList.add('open');
+      });
+    });
+    document.getElementById('closeNote').addEventListener('click', () => {
+      noteModal.classList.remove('open');
+    });
+
+    // 4. 3D Circular Photo Gallery (Exact filenames)
+    const ring = document.getElementById('carouselRing');
+    const ringPhotos = [
+      'IMG-20261222-WA0142.jpg',
+      'IMG-20261222-WA0147.jpg',
+      'IMG-20261222-WA0153.jpg',
+      'IMG-20261222-WA0157.jpg',
+      'IMG-20261222-WA0160.jpg',
+      'Snapchat-28834498.jpg',
+      'Snapchat-863494207.jpg',
+      'IMG_5460.JPG'
+    ];
+    const radius = 195;
+    ringPhotos.forEach((file, idx) => {
+      const item = document.createElement('div');
+      item.className = 'ring-item';
+      const angle = (360 / ringPhotos.length) * idx;
+      item.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+      const img = document.createElement('img');
+      img.src = file;
+      img.alt = '3D Photo';
+      item.appendChild(img);
+      ring.appendChild(item);
+    });
+
+    let currentAngle = 0;
+    let isDragging = false;
+    let startX = 0;
+
+    function autoSpin() {
+      if (!isDragging) {
+        currentAngle -= 0.28;
+        ring.style.transform = `rotateY(${currentAngle}deg)`;
+      }
+      requestAnimationFrame(autoSpin);
+    }
+    autoSpin();
+
+    const scene = document.getElementById('carouselScene');
+    scene.addEventListener('touchstart', e => {
+      isDragging = true;
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+    scene.addEventListener('touchmove', e => {
+      if (!isDragging) return;
+      const dx = e.touches[0].clientX - startX;
+      currentAngle += dx * 0.45;
+      ring.style.transform = `rotateY(${currentAngle}deg)`;
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+    scene.addEventListener('touchend', () => { isDragging = false; });
+
+    // 5. Scrapbook Page Flip
+    const pages = document.querySelectorAll('.book-page');
+    const counter = document.getElementById('pageCounter');
+    let pageIdx = 0;
+
+    function updateBook() {
+      pages.forEach((p, i) => {
+        p.classList.toggle('active', i === pageIdx);
+      });
+      counter.textContent = `${pageIdx + 1} / ${pages.length}`;
+    }
+
+    document.getElementById('nextPage').addEventListener('click', () => {
+      pageIdx = (pageIdx + 1) % pages.length;
+      updateBook();
+    });
+
+    document.getElementById('prevPage').addEventListener('click', () => {
+      pageIdx = (pageIdx - 1 + pages.length) % pages.length;
+      updateBook();
+    });
+  </script>
+</body>
+</html>
